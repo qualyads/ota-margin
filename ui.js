@@ -45,7 +45,7 @@ function translate(){
   document.title=strings.title+' | OTA Margin';
   $('language').textContent=en?'ไทย':'English';
   $('language').lang=en?'th':'en';
-  $('resource').href='https://primehostpartners.com'+(en?'/en':'')+'/tools/net-rate';
+  $('resource').href='https://primehostpartners.com'+(en?'/en':'')+'/tools/net-rate?utm_source=ota_margin&utm_medium=referral&utm_campaign=hotel_net_'+(en?'en':'th')+'&utm_content=net_'+(en?'en':'th');
   render();
 }
 $('language').onclick=()=>{en=!en;translate()};

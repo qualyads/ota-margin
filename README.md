@@ -1,5 +1,9 @@
 # OTA Margin
 
+**[Direct vs OTA · Excel](./Direct-vs-OTA.xlsx)** — Compare 49 combinations of commission and discount for a completed stay. Change the room price and payment fee to see how much remains for direct acquisition. Thai and English tabs use independent examples.
+
+[ตารางจองตรงเทียบ OTA](./Direct-vs-OTA.xlsx) เปลี่ยนราคากับค่ารับชำระเพื่อดูงบหาลูกค้าที่เหลือ 49 กรณี แผ่นไทยและอังกฤษแก้แยกกันได้
+
 | Free hotel tools | ภาษาไทย | English |
 | --- | --- | --- |
 | OTA discounts | [ซ้อนโปร](https://qualyads.github.io/ota-margin/) | [Stacked offers](https://qualyads.github.io/ota-margin/#en) |
