@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำนวณกำไรต่อห้องเมื่อซ้อนโปร OTA | OTA Margin</title>
+<meta name="description" content="คำนวณเงินเหลือหลังโปรโมชัน ค่าคอมมิชชัน และต้นทุนต่อคืน พร้อมราคาขั้นต่ำตามเป้าและไฟล์ Excel ฟรี">
+<link rel="stylesheet" href="style.css">
+<script defer src="margin.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><b><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect rx="8" width="32" height="32" fill="#11644f"/><path d="M8 23V13h5v10m3 0V8h8v15" stroke="white" stroke-width="2" fill="none"/><circle cx="20" cy="16" r="1.35" fill="#ffe393"/></svg> OTA Margin</b>
+<button id="language" type="button" lang="en">English</button></header>
+<main>
+<h1 data-t="title">ซ้อนโปร OTA แล้วเหลือเท่าไร?</h1>
+<p data-t="sub">ลองปรับตัวเลขของห้องพัก 1 ห้องต่อคืน แล้วดูราคาขั้นต่ำที่ทำให้เหลือเงินตามเป้า</p>
+<div class="grid">
+<form id="inputs">
+<div class="line"><h2 data-t="inputs">ราคาและส่วนลด</h2><button type="reset" data-t="reset">คืนค่าตัวอย่าง</button></div>
+<div class="fields">
+<label><span data-t="price">ราคาก่อนลด</span><input id="price" type="number" inputmode="decimal" min="0" max="10000000" step="any" value="1500" required></label>
+<label><span data-t="commission">ค่าคอมมิชชัน (%)</span><input id="commission" type="number" inputmode="decimal" min="0" max="99.99" step="any" value="15" required></label>
+<label><span data-t="promo">โปรแรก (%)</span><input id="promo" type="number" inputmode="decimal" min="0" max="99.99" step="any" value="10" required></label>
+<label><span data-t="mobile">โปรที่สอง (%)</span><input id="mobile" type="number" inputmode="decimal" min="0" max="99.99" step="any" value="10" required></label>
+</div>
+<label><span data-t="method">วิธีรวมส่วนลด</span>
+<select id="mode"><option value="stack" data-t="stack">ลดทีละขั้นจากราคาที่เหลือ</option><option value="add" data-t="add">รวมเปอร์เซ็นต์แล้วลดครั้งเดียว</option></select></label>
+<div class="fields">
+<label><span data-t="cost">ต้นทุนผันแปร</span><input id="cost" type="number" inputmode="decimal" min="0" max="10000000" step="any" value="350" required></label>
+<label><span data-t="target">อยากเหลือหลังหักต้นทุน</span><input id="target" type="number" inputmode="decimal" min="0" max="10000000" step="any" value="800" required></label>
+</div>
+<small data-t="privacy">ตัวเลขเป็นบาท คำนวณในเครื่อง ไม่มีการส่งหรือบันทึกข้อมูลที่กรอก</small>
+</form>
+<section aria-live="polite">
+<div id="error" hidden data-t="error">กรอกจำนวนเงิน 0 ถึง 10 ล้าน และเปอร์เซ็นต์ 0 ถึง 99.99 หากรวมเปอร์เซ็นต์ ผลรวมต้องต่ำกว่า 100 ราคาตามเป้าต้องไม่เกิน 1 ล้านล้านบาท</div>
+<div id="results">
+<h2 data-t="left">เงินเหลือต่อห้องต่อคืน</h2>
+<strong id="contribution"></strong>
+<div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<dl>
+<div><dt data-t="discount">ส่วนลดรวม</dt><dd id="discount"></dd></div>
+<div><dt data-t="sold">ราคาหลังลด</dt><dd id="sold"></dd></div>
+<div><dt data-t="fee">หักค่าคอมมิชชัน</dt><dd id="fee"></dd></div>
+<div><dt data-t="net">รับสุทธิก่อนหักต้นทุน</dt><dd id="net"></dd></div>
+<div><dt data-t="expense">หักต้นทุนผันแปร</dt><dd id="expense"></dd></div>
+</dl>
+<div class="floor"><span data-t="minPrice">ราคาก่อนลดขั้นต่ำตามเป้า</span><b id="minPrice"></b></div>
+<small id="compare"></small>
+</div></section>
+</div>
+<div class="actions"><a class="download" download href="OTA-Margin.xlsx" data-t="download">ดาวน์โหลด Excel เทียบ 3 กรณี</a>
+<button onclick="window.print()" type="button" data-t="print">พิมพ์ / บันทึก PDF</button></div>
+<article><h2 data-t="example">ทำไม 10% สองครั้ง ถึงลดแค่ 19%?</h2>
+<p data-t="math">ถ้าลดทีละขั้น ห้องราคา 1,500 บาทจะเหลือ 1,350 บาท แล้วเหลือ 1,215 บาท แต่ถ้าบวกส่วนลดทั้งสองก่อน จะเหลือ 1,200 บาท ตรวจวิธีซ้อนโปรที่ที่พักรับภาระจากสัญญาของคุณ</p>
+<p data-t="note">คิดค่าคอมจากราคาหลังลด ต้นทุนผันแปรรวมค่าใช้จ่ายที่เกิดเมื่อขายห้องได้ เช่น ซักผ้าและอาหารเช้า เงินเหลือยังไม่หักต้นทุนคงที่ ภาษี หรือค่าธรรมเนียมอื่น คำนวณเต็มความละเอียดก่อนแสดงทศนิยมสองตำแหน่ง และปัดราคาขั้นต่ำขึ้นเป็นบาทเต็ม</p>
+<p><span data-t="more">ถ้าค่าคอมแต่ละช่องทางต่างกัน ลอง</span> <a href="https://primehostpartners.com/tools/net-rate" id="resource" data-t="resource">เทียบเงินสุทธิ 4 ช่องทางด้วยเครื่องคำนวณของ Prime Host Partners</a></p>
+</article>
+</main>
+</body></html>
