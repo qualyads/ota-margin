@@ -11,4 +11,9 @@ body .input-panel label{margin:14px 0}
 .input-panel form{padding:0}
 article p{margin-top:10px}
 article aside{border-left:3px solid #11644f;padding-left:14px}
+.reference{border-top:1px solid #d5dfd7;padding-top:14px;margin:20px 0;color:#11644f}
+.reference summary{cursor:pointer;font-weight:600}
+.reference input{margin:0 0 12px;font-size:16px;font-weight:400}
+.reference [role="status"]{display:inline-block;font-size:14px;margin:6px 10px}
+@media print{.reference{display:none}}
 @media print{nav,header a,.metrics .floor{color:black}nav,header a{display:none}}
