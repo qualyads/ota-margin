@@ -1,5 +1,12 @@
 # OTA Margin
 
+| Free hotel tools | ภาษาไทย | English |
+| --- | --- | --- |
+| OTA discounts | [ซ้อนโปร](https://qualyads.github.io/ota-margin/) | [Stacked offers](https://qualyads.github.io/ota-margin/#en) |
+| Revenue | [คำนวณรายได้ต่อห้อง](https://qualyads.github.io/ota-margin/revpar.html) | [RevPAR, ADR and occupancy](https://qualyads.github.io/ota-margin/revpar-en.html) |
+| Marketing | [ต้นทุนจองตรง](https://qualyads.github.io/ota-margin/direct.html) | [Direct vs OTA cost](https://qualyads.github.io/ota-margin/direct-en.html) |
+| Front desk | [ตรวจห้องก่อนรับจอง](https://qualyads.github.io/ota-margin/inventory.html) | [Rooms available tonight](https://qualyads.github.io/ota-margin/inventory-en.html) |
+
 เครื่องคิดเงินเหลือต่อห้องสำหรับโรงแรมที่ใช้โปรโมชันซ้อนกัน เปรียบเทียบวิธีลดทีละขั้นกับวิธีบวกส่วนลด และคำนวณย้อนกลับจากเงินที่อยากให้เหลือต่อคืน
 
 เปิด `index.html` ในโฟลเดอร์ที่แตกไฟล์แล้ว หรือ [ดาวน์โหลดไฟล์ Excel สองภาษา](./OTA-Margin.xlsx) เพื่อเทียบสามกรณีในหน้าเดียว ใส่ 10 เมื่อหมายถึง 10% ช่องสีเหลืองแก้ได้ทุกช่อง

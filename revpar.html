@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำนวณ RevPAR, ADR และอัตราเข้าพัก | OTA Margin</title>
+<meta name="description" content="ดูว่าทุกห้องที่เปิดขายสร้างรายได้เท่าไร แล้วลองดูราคาที่ต้องทำให้ได้เมื่ออัตราเข้าพักเปลี่ยน">
+<link rel="canonical" href="https://qualyads.github.io/ota-margin/revpar.html">
+<link rel="alternate" hreflang="th" href="https://qualyads.github.io/ota-margin/revpar.html">
+<link rel="alternate" hreflang="en" href="https://qualyads.github.io/ota-margin/revpar-en.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hotel.css">
+<script defer src="hotel.js"></script>
+</head>
+<body>
+<header><b>OTA Margin</b><a href="revpar-en.html" lang="en">English</a></header>
+<main>
+<nav aria-label="เครื่องมือโรงแรม"><a href="index.html">โปร OTA</a><a href="revpar.html" aria-current="page">รายได้ต่อห้อง</a><a href="direct.html">จองตรงกับ OTA</a><a href="inventory.html">ห้องว่าง</a></nav>
+<h1>คำนวณ RevPAR, ADR และอัตราเข้าพัก</h1>
+<p>ดูว่าทุกห้องที่เปิดขายสร้างรายได้เท่าไร แล้วลองดูราคาที่ต้องทำให้ได้เมื่ออัตราเข้าพักเปลี่ยน</p>
+<div class="grid">
+<form class="input-panel" data-tool="revpar">
+<div class="line"><h2>ข้อมูลในช่วงเดียวกัน</h2><button type="reset">คืนค่าตัวอย่าง</button></div>
+<label>ห้องที่เปิดขายต่อวัน<input id="rooms" type="number" inputmode="numeric" min="1" max="100000" step="1" value="20" required></label>
+<label>จำนวนวัน (1–366)<input id="days" type="number" inputmode="numeric" min="1" max="366" step="1" value="30" required></label>
+<label>จำนวนห้องคืนที่ขายได้<input id="sold" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="420" required></label>
+<label>รายได้ห้องพัก (บาท)<input id="revenue" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="630000" required></label>
+<small>ใช้เมื่อจำนวนห้องที่เปิดขายคงที่ทุกวัน ใส่เฉพาะรายได้ค่าห้อง ไม่รวมอาหารและบริการอื่น</small>
+</form>
+<section class="metrics" aria-live="polite">
+<p id="error" hidden style="color:white">ตรวจจำนวนห้องและวันเป็นจำนวนเต็มบวก ยอดขายต้องไม่เกินจำนวนห้องคืนที่เปิดขาย ถ้าไม่ได้ขายห้อง ให้ใส่รายได้เป็นศูนย์</p>
+<div id="results" hidden>
+<h2>รายได้ต่อห้องที่เปิดขาย (RevPAR)</h2><strong id="primary"></strong>
+<dl><div><dt>ห้องคืนที่เปิดขาย</dt><dd id="row0"></dd></div>
+<div><dt>ราคาขายเฉลี่ย (ADR)</dt><dd id="row1"></dd></div>
+<div><dt>อัตราเข้าพัก</dt><dd id="row2"></dd></div>
+<div><dt>ห้องคืนที่ว่าง</dt><dd id="row3"></dd></div></dl>
+<div id="detail" class="floor"></div>
+</div>
+<noscript>เปิด JavaScript เพื่อคำนวณ</noscript>
+</section>
+</div>
+<div class="actions"><button type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button><small>ตัวเลขที่กรอกอยู่ในเบราว์เซอร์ของคุณ</small></div>
+<article><h2>ขายได้คืนละ 1,500 บาท ทำไม RevPAR เหลือ 1,050 บาท?</h2>
+<p>โรงแรม 20 ห้อง เปิด 30 วัน มี 600 ห้องคืน ขายได้ 420 ห้องคืน เป็นอัตราเข้าพัก 70% รายได้ 630,000 บาท หารด้วย 420 ได้ ADR 1,500 บาท หารด้วย 600 ได้ RevPAR 1,050 บาท</p>
+<p>ถ้าขายได้ 80% จะมี 480 ห้องคืนที่ขายได้ ราคาเฉลี่ย 1,312.50 บาททำรายได้เท่าเดิม ลองเปลี่ยนจำนวนห้องคืนเพื่อทดสอบแผนวันธรรมดากับวันหยุด</p>
+<aside>หากต้องการใช้ประวัติการจองมาวางราคาแต่ละวัน ดู <a id="resource" href="https://primehostpartners.com/features/adr-grow?utm_source=ota_margin&amp;utm_medium=referral&amp;utm_campaign=hotel_tools&amp;utm_content=revpar_th">วิธีตั้งราคาด้วย ADR Grow ของ Prime Host Partners</a></aside>
+</article>
+</main>
+</body></html>

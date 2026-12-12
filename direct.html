@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จองตรงให้ส่วนลดได้เท่าไรถึงคุ้ม? | OTA Margin</title>
+<meta name="description" content="เปรียบเทียบเงินสุทธิของการเข้าพักแบบเดียวกัน เพื่อดูว่าเหลืองบหาลูกค้าโดยตรงได้เท่าไรต่อหนึ่งการจอง">
+<link rel="canonical" href="https://qualyads.github.io/ota-margin/direct.html">
+<link rel="alternate" hreflang="th" href="https://qualyads.github.io/ota-margin/direct.html">
+<link rel="alternate" hreflang="en" href="https://qualyads.github.io/ota-margin/direct-en.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hotel.css">
+<script defer src="hotel.js"></script>
+</head>
+<body>
+<header><b>OTA Margin</b><a href="direct-en.html" lang="en">English</a></header>
+<main>
+<nav aria-label="เครื่องมือโรงแรม"><a href="index.html">โปร OTA</a><a href="revpar.html">รายได้ต่อห้อง</a><a href="direct.html" aria-current="page">จองตรงกับ OTA</a><a href="inventory.html">ห้องว่าง</a></nav>
+<h1>จองตรงให้ส่วนลดได้เท่าไรถึงคุ้ม?</h1>
+<p>เปรียบเทียบเงินสุทธิของการเข้าพักแบบเดียวกัน เพื่อดูว่าเหลืองบหาลูกค้าโดยตรงได้เท่าไรต่อหนึ่งการจอง</p>
+<div class="grid">
+<form class="input-panel" data-tool="direct">
+<div class="line"><h2>ต่อหนึ่งการจอง</h2><button type="reset">คืนค่าตัวอย่าง</button></div>
+<label>ราคาบน OTA (บาท)<input id="rate" type="number" inputmode="decimal" min="1" max="1000000000" step="any" value="3000" required></label>
+<label>ค่าคอม OTA (%)<input id="commission" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="15" required></label>
+<label>ส่วนลดจองตรง (%)<input id="discount" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="5" required></label>
+<label>ค่ารับชำระจองตรง (%)<input id="fee" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="3" required></label>
+<small>คิดค่ารับชำระจากราคาจองตรงหลังลด ใช้ฐานภาษีเดียวกันทั้งสองช่องทาง</small>
+</form>
+<section class="metrics" aria-live="polite">
+<p id="error" hidden style="color:white">ใส่ราคามากกว่าศูนย์ และอัตราแต่ละช่องตั้งแต่ 0 ถึงต่ำกว่า 100%</p>
+<div id="results" hidden>
+<h2>ส่วนต่างก่อนค่าหาลูกค้า</h2><strong id="primary"></strong>
+<dl><div><dt>รับสุทธิผ่าน OTA</dt><dd id="row0"></dd></div>
+<div><dt>ราคาจองตรงหลังลด</dt><dd id="row1"></dd></div>
+<div><dt>ค่ารับชำระจองตรง</dt><dd id="row2"></dd></div>
+<div><dt>จองตรงสุทธิก่อนค่าโฆษณา</dt><dd id="row3"></dd></div></dl>
+<div id="detail" class="floor"></div>
+</div>
+<noscript>เปิด JavaScript เพื่อคำนวณ</noscript>
+</section>
+</div>
+<div class="actions"><button type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button><small>ตัวเลขที่กรอกอยู่ในเบราว์เซอร์ของคุณ</small></div>
+<article><h2>ลดให้แขก 5% แล้วซื้อโฆษณาได้อีกเท่าไร?</h2>
+<p>การจอง 3,000 บาท ค่าคอม 15% เหลือ 2,550 บาท หากลดให้แขก 5% แล้วหักค่ารับชำระ 3% จะเหลือ 2,764.50 บาท ส่วนต่าง 214.50 บาทคืองบสูงสุดต่อการจองที่ยังทำให้เหลือเท่า OTA</p>
+<p>หักค่าแถม ค่าโฆษณา และต้นทุนระบบเฉลี่ยต่อการจองออกจากส่วนต่างอีกครั้ง หากค่าติดลบ จองตรงให้เงินน้อยกว่าในเงื่อนไขที่กรอก</p>
+<aside>ก่อนเปิดราคาจองตรง ลองดู <a id="resource" href="https://primehostpartners.com/features/direct-booking-engine?utm_source=ota_margin&amp;utm_medium=referral&amp;utm_campaign=hotel_tools&amp;utm_content=direct_th">วิธีใช้ห้องว่างชุดเดียวกับ OTA ผ่านระบบจองตรงของ Prime Host Partners</a></aside>
+</article>
+</main>
+</body></html>

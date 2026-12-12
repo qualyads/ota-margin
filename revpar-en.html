@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevPAR, ADR &amp; occupancy calculator | OTA Margin</title>
+<meta name="description" content="Measure what each available room earned and find the rate needed to maintain revenue at a different occupancy.">
+<link rel="canonical" href="https://qualyads.github.io/ota-margin/revpar-en.html">
+<link rel="alternate" hreflang="th" href="https://qualyads.github.io/ota-margin/revpar.html">
+<link rel="alternate" hreflang="en" href="https://qualyads.github.io/ota-margin/revpar-en.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hotel.css">
+<script defer src="hotel.js"></script>
+</head>
+<body>
+<header><b>OTA Margin</b><a href="revpar.html" lang="th">ไทย</a></header>
+<main>
+<nav aria-label="Hotel tools"><a href="index.html#en">OTA offers</a><a href="revpar-en.html" aria-current="page">Room revenue</a><a href="direct-en.html">Direct vs OTA</a><a href="inventory-en.html">Rooms left</a></nav>
+<h1>RevPAR, ADR &amp; occupancy calculator</h1>
+<p>Measure what each available room earned and find the rate needed to maintain revenue at a different occupancy.</p>
+<div class="grid">
+<form class="input-panel" data-tool="revpar">
+<div class="line"><h2>One reporting period</h2><button type="reset">Reset example</button></div>
+<label>Available rooms per day<input id="rooms" type="number" inputmode="numeric" min="1" max="100000" step="1" value="20" required></label>
+<label>Days (1–366)<input id="days" type="number" inputmode="numeric" min="1" max="366" step="1" value="30" required></label>
+<label>Room nights sold<input id="sold" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="420" required></label>
+<label>Room revenue (THB)<input id="revenue" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="630000" required></label>
+<small>Use a constant available room count. Include room revenue only, excluding food and other services.</small>
+</form>
+<section class="metrics" aria-live="polite">
+<p id="error" hidden style="color:white">Use whole rooms and days. Sold nights cannot exceed available nights. If none sold, enter zero revenue.</p>
+<div id="results" hidden>
+<h2>Revenue per available room</h2><strong id="primary"></strong>
+<dl><div><dt>Available room nights</dt><dd id="row0"></dd></div>
+<div><dt>Average daily rate (ADR)</dt><dd id="row1"></dd></div>
+<div><dt>Occupancy</dt><dd id="row2"></dd></div>
+<div><dt>Unsold room nights</dt><dd id="row3"></dd></div></dl>
+<div id="detail" class="floor"></div>
+</div>
+<noscript>Enable JavaScript to calculate.</noscript>
+</section>
+</div>
+<div class="actions"><button type="button" onclick="window.print()">Print / Save PDF</button><small>Inputs stay in your browser.</small></div>
+<article><h2>How does a ฿1,500 ADR become ฿1,050 RevPAR?</h2>
+<p>With 20 rooms over 30 days, there are 600 available room nights. Selling 420 means 70% occupancy. Divide ฿630,000 by 420 for ADR and by 600 for RevPAR.</p>
+<p>At 80% occupancy, 480 nights sold at ฿1,312.50 would earn the same revenue. Run weekdays and weekends separately to see how the rate target changes.</p>
+<aside>To price individual dates using past bookings, see <a id="resource" href="https://primehostpartners.com/en/features/adr-grow?utm_source=ota_margin&amp;utm_medium=referral&amp;utm_campaign=hotel_tools&amp;utm_content=revpar_en">how Prime Host Partners uses booking history in ADR Grow</a>.</aside>
+</article>
+</main>
+</body></html>

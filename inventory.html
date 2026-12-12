@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คืนนี้ยังขายได้อีกกี่ห้อง? | OTA Margin</title>
+<meta name="description" content="ตรวจจำนวนห้องก่อนรับวอล์กอินหรือเปิดขายห้องสุดท้าย ใช้ครั้งละหนึ่งประเภทห้องและหนึ่งคืน">
+<link rel="canonical" href="https://qualyads.github.io/ota-margin/inventory.html">
+<link rel="alternate" hreflang="th" href="https://qualyads.github.io/ota-margin/inventory.html">
+<link rel="alternate" hreflang="en" href="https://qualyads.github.io/ota-margin/inventory-en.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hotel.css">
+<script defer src="hotel.js"></script>
+</head>
+<body>
+<header><b>OTA Margin</b><a href="inventory-en.html" lang="en">English</a></header>
+<main>
+<nav aria-label="เครื่องมือโรงแรม"><a href="index.html">โปร OTA</a><a href="revpar.html">รายได้ต่อห้อง</a><a href="direct.html">จองตรงกับ OTA</a><a href="inventory.html" aria-current="page">ห้องว่าง</a></nav>
+<h1>คืนนี้ยังขายได้อีกกี่ห้อง?</h1>
+<p>ตรวจจำนวนห้องก่อนรับวอล์กอินหรือเปิดขายห้องสุดท้าย ใช้ครั้งละหนึ่งประเภทห้องและหนึ่งคืน</p>
+<div class="grid">
+<form class="input-panel" data-tool="inventory">
+<div class="line"><h2>ยอดห้องคืนนี้</h2><button type="reset">คืนค่าตัวอย่าง</button></div>
+<label>จำนวนห้องทั้งหมด<input id="rooms" type="number" inputmode="numeric" min="1" max="1000000000" step="1" value="12" required></label>
+<label>ห้องปิดซ่อมหรือใช้ไม่ได้<input id="blocked" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="1" required></label>
+<label>ยอดยืนยันรวมทุกช่องทาง<input id="booked" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="9" required></label>
+<label>กันไว้เพิ่ม ยังไม่ยืนยัน<input id="hold" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="1" required></label>
+<small>นับแต่ละการจองครั้งเดียว รวมแขกพักต่อและวอล์กอินในยอดยืนยัน ตรวจสถานะจริงอีกครั้งก่อนขาย</small>
+</form>
+<section class="metrics" aria-live="polite">
+<p id="error" hidden style="color:white">ใส่จำนวนห้องเป็นจำนวนเต็มไม่ติดลบ ห้องทั้งหมดต้องมากกว่าศูนย์และไม่น้อยกว่าห้องที่ปิดซ่อม</p>
+<div id="results" hidden>
+<h2>ห้องที่ยังเปิดขายได้</h2><strong id="primary"></strong>
+<dl><div><dt>ห้องพร้อมใช้</dt><dd id="row0"></dd></div>
+<div><dt>ห้องยืนยันแล้ว</dt><dd id="row1"></dd></div>
+<div><dt>ห้องกันไว้</dt><dd id="row2"></dd></div>
+<div><dt>ยอดยืนยันเกินห้องพร้อมใช้</dt><dd id="row3"></dd></div></dl>
+<div id="detail" class="floor"></div>
+</div>
+<noscript>เปิด JavaScript เพื่อคำนวณ</noscript>
+</section>
+</div>
+<div class="actions"><button type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button><small>ตัวเลขที่กรอกอยู่ในเบราว์เซอร์ของคุณ</small></div>
+<article><h2>เหลือห้องเดียว แต่บนสาม OTA ยังขึ้นว่าง</h2>
+<p>จาก 12 ห้อง ปิดซ่อม 1 ยืนยันแล้ว 9 และกันไว้อีก 1 จะเหลือให้ขาย 1 ห้องรวมทุกช่องทาง ถ้าลูกค้าวอล์กอินรับห้องนี้ ให้เพิ่มยอดยืนยันเป็น 10 แล้วตรวจว่าทุกช่องปิดขายแล้ว</p>
+<p>ถ้าแขกจองหลายคืนให้ตรวจทุกคืน อาจมีห้องว่างคนละห้องกันในแต่ละวัน เครื่องมือนี้ใช้ตรวจยอดด้วยมือ ไม่มีการเปลี่ยนห้องว่างบน OTA</p>
+<aside>อ่านต่อเรื่อง <a id="resource" href="https://primehostpartners.com/glossary/hotel-overbooking?utm_source=ota_margin&amp;utm_medium=referral&amp;utm_campaign=hotel_tools&amp;utm_content=inventory_th">สาเหตุของการจองเกินและการป้องกันจาก Prime Host Partners</a></aside>
+</article>
+</main>
+</body></html>

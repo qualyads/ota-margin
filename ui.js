@@ -1,4 +1,5 @@
 const english = {
+  revenueTool:"Room revenue",directTool:"Direct vs OTA",inventoryTool:"Rooms left",
   title:"What’s left after OTA promotions?", sub:"Set your costs and discounts for one room night to find the starting rate that meets your target.",
   inputs:"Rate and discounts", reset:"Reset example",price:"Starting rate",commission:"Commission (%)",
   promo:"First offer (%)",mobile:"Second offer (%)",method:"Discount method",stack:"Apply each offer in sequence",
@@ -40,6 +41,7 @@ function translate(){
   const strings = en?english:thai;
   labels.forEach(el=>el.textContent=strings[el.dataset.t]);
   document.documentElement.lang=en?'en':'th';
+  document.querySelectorAll('[data-path]').forEach(a=>a.href=a.dataset.path+(en?'-en':'')+'.html');
   document.title=strings.title+' | OTA Margin';
   $('language').textContent=en?'ไทย':'English';
   $('language').lang=en?'th':'en';

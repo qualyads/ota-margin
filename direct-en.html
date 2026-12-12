@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct booking vs OTA cost calculator | OTA Margin</title>
+<meta name="description" content="Find your marketing budget per completed direct booking when the room, stay dates and cancellation terms are the same.">
+<link rel="canonical" href="https://qualyads.github.io/ota-margin/direct-en.html">
+<link rel="alternate" hreflang="th" href="https://qualyads.github.io/ota-margin/direct.html">
+<link rel="alternate" hreflang="en" href="https://qualyads.github.io/ota-margin/direct-en.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hotel.css">
+<script defer src="hotel.js"></script>
+</head>
+<body>
+<header><b>OTA Margin</b><a href="direct.html" lang="th">ไทย</a></header>
+<main>
+<nav aria-label="Hotel tools"><a href="index.html#en">OTA offers</a><a href="revpar-en.html">Room revenue</a><a href="direct-en.html" aria-current="page">Direct vs OTA</a><a href="inventory-en.html">Rooms left</a></nav>
+<h1>Direct booking vs OTA cost calculator</h1>
+<p>Find your marketing budget per completed direct booking when the room, stay dates and cancellation terms are the same.</p>
+<div class="grid">
+<form class="input-panel" data-tool="direct">
+<div class="line"><h2>Per booking</h2><button type="reset">Reset example</button></div>
+<label>OTA price (THB)<input id="rate" type="number" inputmode="decimal" min="1" max="1000000000" step="any" value="3000" required></label>
+<label>OTA commission (%)<input id="commission" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="15" required></label>
+<label>Direct discount (%)<input id="discount" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="5" required></label>
+<label>Direct payment fee (%)<input id="fee" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="3" required></label>
+<small>The payment fee applies to the discounted amount. Use the same tax basis for both channels.</small>
+</form>
+<section class="metrics" aria-live="polite">
+<p id="error" hidden style="color:white">Enter a positive rate and percentages from 0 up to, but below, 100%.</p>
+<div id="results" hidden>
+<h2>Direct advantage before acquisition costs</h2><strong id="primary"></strong>
+<dl><div><dt>OTA proceeds</dt><dd id="row0"></dd></div>
+<div><dt>Discounted direct price</dt><dd id="row1"></dd></div>
+<div><dt>Direct payment fee</dt><dd id="row2"></dd></div>
+<div><dt>Direct proceeds before ads</dt><dd id="row3"></dd></div></dl>
+<div id="detail" class="floor"></div>
+</div>
+<noscript>Enable JavaScript to calculate.</noscript>
+</section>
+</div>
+<div class="actions"><button type="button" onclick="window.print()">Print / Save PDF</button><small>Inputs stay in your browser.</small></div>
+<article><h2>Can you offer 5% off and still buy ads?</h2>
+<p>A ฿3,000 booking at 15% commission leaves ฿2,550. After a 5% direct discount and a 3% payment fee, you keep ฿2,764.50. That leaves ฿214.50 for acquisition before both channels pay the same.</p>
+<p>Subtract perks, advertising and allocated booking software costs per completed reservation. A negative difference means OTA proceeds are higher under these assumptions.</p>
+<aside>Before opening a direct rate, check <a id="resource" href="https://primehostpartners.com/en/features/direct-booking-engine?utm_source=ota_margin&amp;utm_medium=referral&amp;utm_campaign=hotel_tools&amp;utm_content=direct_en">how the Prime Host Partners booking engine shares room availability with OTAs</a>.</aside>
+</article>
+</main>
+</body></html>

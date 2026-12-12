@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many rooms can you still sell tonight? | OTA Margin</title>
+<meta name="description" content="Reconcile one room type for one night before accepting a walk-in or reopening your last room.">
+<link rel="canonical" href="https://qualyads.github.io/ota-margin/inventory-en.html">
+<link rel="alternate" hreflang="th" href="https://qualyads.github.io/ota-margin/inventory.html">
+<link rel="alternate" hreflang="en" href="https://qualyads.github.io/ota-margin/inventory-en.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hotel.css">
+<script defer src="hotel.js"></script>
+</head>
+<body>
+<header><b>OTA Margin</b><a href="inventory.html" lang="th">ไทย</a></header>
+<main>
+<nav aria-label="Hotel tools"><a href="index.html#en">OTA offers</a><a href="revpar-en.html">Room revenue</a><a href="direct-en.html">Direct vs OTA</a><a href="inventory-en.html" aria-current="page">Rooms left</a></nav>
+<h1>How many rooms can you still sell tonight?</h1>
+<p>Reconcile one room type for one night before accepting a walk-in or reopening your last room.</p>
+<div class="grid">
+<form class="input-panel" data-tool="inventory">
+<div class="line"><h2>Tonight’s room count</h2><button type="reset">Reset example</button></div>
+<label>Total physical rooms<input id="rooms" type="number" inputmode="numeric" min="1" max="1000000000" step="1" value="12" required></label>
+<label>Out of service<input id="blocked" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="1" required></label>
+<label>Confirmed across all channels<input id="booked" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="9" required></label>
+<label>Additional tentative holds<input id="hold" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="1" required></label>
+<small>Count each booking once. Include stayovers and walk-ins among confirmations. Verify live inventory before selling.</small>
+</form>
+<section class="metrics" aria-live="polite">
+<p id="error" hidden style="color:white">Enter nonnegative whole counts. Total rooms must be positive and at least the out-of-service count.</p>
+<div id="results" hidden>
+<h2>Rooms still available to sell</h2><strong id="primary"></strong>
+<dl><div><dt>Usable rooms</dt><dd id="row0"></dd></div>
+<div><dt>Confirmed rooms</dt><dd id="row1"></dd></div>
+<div><dt>Held rooms</dt><dd id="row2"></dd></div>
+<div><dt>Confirmed over capacity</dt><dd id="row3"></dd></div></dl>
+<div id="detail" class="floor"></div>
+</div>
+<noscript>Enable JavaScript to calculate.</noscript>
+</section>
+</div>
+<div class="actions"><button type="button" onclick="window.print()">Print / Save PDF</button><small>Inputs stay in your browser.</small></div>
+<article><h2>One room left, three OTAs still showing availability</h2>
+<p>Start with 12 rooms, one out of service, nine confirmed and one held. A single room remains across all channels. If a walk-in takes it, change confirmations to ten and verify that every channel closed.</p>
+<p>Check every night of a multi-night request and confirm room continuity. This manual check cannot update OTA inventories.</p>
+<aside>Read the <a id="resource" href="https://primehostpartners.com/en/glossary/hotel-overbooking?utm_source=ota_margin&amp;utm_medium=referral&amp;utm_campaign=hotel_tools&amp;utm_content=inventory_en">Prime Host Partners guide to overbooking causes and prevention</a>.</aside>
+</article>
+</main>
+</body></html>

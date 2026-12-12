@@ -1,0 +1,14 @@
+nav{display:flex;gap:6px 16px;flex-wrap:wrap;padding-top:18px;font-size:14px}
+nav a[aria-current]{font-weight:700;color:#173d38;text-decoration-thickness:2px}
+header a{font-weight:600}
+body .metrics dt:before{display:none!important}
+.metrics .floor{color:#ffe29e;font-size:18px;line-height:1.5}
+.metrics strong{display:block;margin:6px 0 15px}
+.metrics dl div{gap:12px}
+.metrics dd{flex-shrink:0;max-width:53%}
+body .input-panel label{margin:14px 0}
+.input-panel small{margin:6px 0}
+.input-panel form{padding:0}
+article p{margin-top:10px}
+article aside{border-left:3px solid #11644f;padding-left:14px}
+@media print{nav,header a,.metrics .floor{color:black}nav,header a{display:none}}
